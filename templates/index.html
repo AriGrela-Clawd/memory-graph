@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Graph 🧠 | Conexiones de Conocimiento</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>🧠 Memory Graph</h1>
+                <span class="tagline">Conexiones de conocimiento</span>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-value" id="node-count">0</span>
+                    <span class="stat-label">Conceptos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="edge-count">0</span>
+                    <span class="stat-label">Conexiones</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="add">➕ Agregar</button>
+                    <button class="nav-tab" data-tab="suggestions">💡 Sugerencias</button>
+                    <button class="nav-tab" data-tab="search">🔍 Buscar</button>
+                    <button class="nav-tab" data-tab="stats">📊 Stats</button>
+                </nav>
+
+                <!-- Add Tab -->
+                <div class="tab-content active" id="tab-add">
+                    <h3>Agregar Conversación</h3>
+                    <form id="add-form">
+                        <div class="form-group">
+                            <label>Título (opcional)</label>
+                            <input type="text" id="conv-title" placeholder="Título de la conversación">
+                        </div>
+                        <div class="form-group">
+                            <label>Contenido *</label>
+                            <textarea id="conv-content" rows="8" placeholder="Pega aquí tu conversación, nota o idea..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Extraer Conceptos</button>
+                    </form>
+                    <div id="add-result" class="result-box hidden"></div>
+                </div>
+
+                <!-- Suggestions Tab -->
+                <div class="tab-content" id="tab-suggestions">
+                    <h3>Conexiones Sugeridas</h3>
+                    <p class="hint">Ideas que podrían estar relacionadas pero aún no conectadas</p>
+                    <div id="suggestions-list" class="suggestions-list">
+                        <div class="empty-state">Cargando sugerencias...</div>
+                    </div>
+                </div>
+
+                <!-- Search Tab -->
+                <div class="tab-content" id="tab-search">
+                    <h3>Buscar Conceptos</h3>
+                    <div class="form-group">
+                        <input type="text" id="search-input" placeholder="Buscar...">
+                    </div>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+
+                <!-- Stats Tab -->
+                <div class="tab-content" id="tab-stats">
+                    <h3>Estadísticas</h3>
+                    <div id="stats-content">
+                        <div class="empty-state">Cargando...</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Graph Visualization -->
+            <main class="graph-container">
+                <div id="graph-viz"></div>
+                <div class="graph-controls">
+                    <button id="zoom-in" title="Acercar">+</button>
+                    <button id="zoom-out" title="Alejar">−</button>
+                    <button id="reset-zoom" title="Reset">⟲</button>
+                    <button id="toggle-physics" title="Pausar/Activar física">⏸</button>
+                </div>
+                <div class="graph-legend">
+                    <div class="legend-item"><span class="dot tech"></span> Tecnología</div>
+                    <div class="legend-item"><span class="dot concept"></span> Concepto</div>
+                    <div class="legend-item"><span class="dot entity"></span> Entidad</div>
+                    <div class="legend-item"><span class="line suggested"></span> Sugerido</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Node Details Modal -->
+        <div id="node-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <h3 id="modal-title"></h3>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/graph.js"></script>
+</body>
+</html>
